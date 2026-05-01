@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hướng Dẫn Cài Đặt PWA</title>
+<style>
+body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; color: #263238; background: #F5F7FA; }
+h1 { color: #1565C0; border-bottom: 3px solid #1565C0; padding-bottom: 12px; }
+h2 { color: #1565C0; margin-top: 30px; }
+.step { background: white; border-radius: 12px; padding: 16px 20px; margin-bottom: 14px; border-left: 4px solid #1565C0; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.step-num { font-size: 22px; font-weight: 700; color: #1565C0; }
+code { background: #E3F2FD; padding: 3px 8px; border-radius: 4px; font-size: 14px; color: #0D47A1; }
+.tip { background: #E8F5E9; border-left: 4px solid #2E7D32; border-radius: 8px; padding: 12px 16px; margin-top: 12px; font-size: 14px; color: #1B5E20; }
+.warn { background: #FFF3E0; border-left: 4px solid #E65100; border-radius: 8px; padding: 12px 16px; margin-top: 12px; font-size: 14px; color: #BF360C; }
+.method { background: white; border-radius: 12px; padding: 20px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+.badge-easy { background: #E8F5E9; color: #2E7D32; }
+.badge-mid { background: #E3F2FD; color: #1565C0; }
+</style>
+</head>
+<body>
+<h1>🏢 Hướng Dẫn Cài Đặt App Quản Lý Vệ Sinh</h1>
+<p>App được đóng gói dạng <strong>PWA (Progressive Web App)</strong> — chạy như app thật trên cả iOS và Android, không cần lên App Store.</p>
+
+<h2>📋 Cấu trúc thư mục</h2>
+<div class="step">
+<pre>quan-ly-ve-sinh/
+├── index.html       ← App chính
+├── manifest.json    ← Cấu hình PWA
+├── sw.js            ← Service Worker (offline)
+└── icons/
+    ├── icon-192.png
+    ├── icon-512.png
+    ├── icon-180.png
+    └── icon-152.png</pre>
+</div>
+
+<h2>🚀 Phương án 1: Dùng GitHub Pages (Miễn phí, Khuyến nghị)</h2>
+<div class="badge badge-easy">⭐ Dễ nhất</div>
+<div class="method">
+  <div class="step"><span class="step-num">1.</span> Đăng ký tài khoản miễn phí tại <strong>github.com</strong></div>
+  <div class="step"><span class="step-num">2.</span> Tạo repository mới, đặt tên: <code>quan-ly-ve-sinh</code></div>
+  <div class="step"><span class="step-num">3.</span> Upload toàn bộ thư mục (kéo thả vào giao diện GitHub)</div>
+  <div class="step"><span class="step-num">4.</span> Vào Settings → Pages → Source: chọn <code>main branch / root</code> → Save</div>
+  <div class="step"><span class="step-num">5.</span> Sau 1–2 phút, GitHub cấp link dạng: <code>https://username.github.io/quan-ly-ve-sinh/</code></div>
+  <div class="tip">✅ Mở link đó trên điện thoại là có thể cài ngay!</div>
+</div>
+
+<h2>🖥️ Phương án 2: Chạy Local trên máy tính (Test nhanh)</h2>
+<div class="badge badge-mid">🔧 Cần Node.js</div>
+<div class="method">
+  <div class="step"><span class="step-num">1.</span> Cài Node.js tại <strong>nodejs.org</strong></div>
+  <div class="step"><span class="step-num">2.</span> Mở Terminal/CMD, chạy lệnh:<br><code>npx serve quan-ly-ve-sinh</code></div>
+  <div class="step"><span class="step-num">3.</span> Mở trình duyệt: <code>http://localhost:3000</code></div>
+  <div class="warn">⚠️ Phương án này chỉ dùng được trên máy tính, không cài được lên điện thoại qua localhost.</div>
+</div>
+
+<h2>📱 Cài App lên điện thoại</h2>
+
+<div class="method">
+  <h3>🤖 Android (Chrome)</h3>
+  <div class="step"><span class="step-num">1.</span> Mở Chrome, truy cập link website</div>
+  <div class="step"><span class="step-num">2.</span> Sẽ tự động hiện banner <strong>"Cài app lên màn hình chính"</strong> ở dưới — nhấn <strong>Cài</strong></div>
+  <div class="step"><span class="step-num">3.</span> Hoặc nhấn menu ⋮ → <strong>Thêm vào màn hình chính</strong></div>
+  <div class="tip">✅ App sẽ hiện như app thật với icon và tên "Vệ Sinh"</div>
+</div>
+
+<div class="method">
+  <h3>🍎 iPhone / iPad (Safari)</h3>
+  <div class="step"><span class="step-num">1.</span> Mở <strong>Safari</strong> (bắt buộc dùng Safari, không dùng Chrome)</div>
+  <div class="step"><span class="step-num">2.</span> Truy cập link website</div>
+  <div class="step"><span class="step-num">3.</span> Nhấn nút <strong>Chia sẻ</strong> (icon hình vuông có mũi tên ↑ ở thanh dưới)</div>
+  <div class="step"><span class="step-num">4.</span> Cuộn xuống → chọn <strong>"Thêm vào Màn hình chính"</strong></div>
+  <div class="step"><span class="step-num">5.</span> Nhấn <strong>Thêm</strong> ở góc phải trên</div>
+  <div class="tip">✅ App xuất hiện trên màn hình chính với icon và tên "Vệ Sinh"</div>
+</div>
+
+<h2>✨ Tính năng của App</h2>
+<div class="step">
+  <ul style="line-height:2;">
+    <li>📴 <strong>Hoạt động offline</strong> — không cần mạng sau lần đầu tải</li>
+    <li>💾 <strong>Dữ liệu lưu trên máy</strong> — không mất dù tắt app</li>
+    <li>📄 <strong>Xuất PDF / ảnh</strong> — báo cáo chi tiết từng phòng</li>
+    <li>📊 <strong>Tổng kết tất cả tòa</strong> theo tháng</li>
+    <li>🏢 <strong>Quản lý nhiều tòa nhà</strong></li>
+    <li>🔄 <strong>Sao lưu / khôi phục</strong> dữ liệu qua file JSON</li>
+  </ul>
+</div>
+
+<div class="tip" style="margin-top:24px;">
+  💡 <strong>Mẹo sao lưu dữ liệu:</strong> Vào Cài đặt → "Xuất dữ liệu JSON" để lưu backup. Khi đổi điện thoại, dùng "Nhập dữ liệu" để phục hồi toàn bộ.
+</div>
+
+<p style="text-align:center;color:#78909C;margin-top:32px;font-size:13px;">Quản Lý Vệ Sinh PWA v2.0</p>
+</body>
+</html>
