@@ -729,8 +729,8 @@ body {
       <div class="field"><label>Tình trạng phòng</label>
         <select id="room-f-status">
           <option value="clean">✅ Sạch</option>
-          <option value="normal">⚠️ Bình thường</option>
-          <option value="dirty">🔴 Bẩn</option>
+          <option value="normal">⚠️ Bẩn</option>
+          <option value="dirty">🔴 Rất bẩn</option>
         </select>
       </div>
       <div class="field"><label>Ghi chú</label><textarea id="room-f-note" placeholder="Ghi chú thêm..."></textarea></div>
@@ -1097,7 +1097,7 @@ function renderDetail() {
   const sTotal = bSup.reduce((a,s) => a + (s.price||0), 0);
   const grand = (b.fixedPrice||1500000) + rTotal + sTotal;
 
-  const statusMap = { clean: ['badge-clean','Sạch'], normal: ['badge-normal','Bình thường'], dirty: ['badge-dirty','Bẩn'] };
+  const statusMap = { clean: ['badge-clean','Sạch'], normal: ['badge-normal','Bẩn'], dirty: ['badge-dirty','Rất bẩn'] };
 
   const roomPanel = `
     <div class="tab-panel${curTab==='room'?' active':''}" id="panel-room">
@@ -1574,7 +1574,7 @@ function buildPrintHTML(mode, bldgId) {
   // mode: 'global' = tất cả tòa, 'single' = 1 tòa
   const mk  = monthKey(curMonth, curYear);
   const now = new Date().toLocaleDateString('vi-VN');
-  const statusLbl = { clean:'Sạch', normal:'Bình thường', dirty:'Bẩn' };
+  const statusLbl = { clean:'Sạch', normal:'Bẩn', dirty:'Rất bẩn' };
   const statusCls = { clean:'pt-badge-clean', normal:'pt-badge-normal', dirty:'pt-badge-dirty' };
 
   if (mode === 'global') {
@@ -1612,7 +1612,7 @@ function buildPrintHTML(mode, bldgId) {
             ${bRooms.map(r => `<tr>
               <td><b>${escTxt(r.name)}</b></td>
               <td>${fmtDate(r.date)}</td>
-              <td><span class="pt-badge ${statusCls[r.status]||statusCls.normal}">${statusLbl[r.status]||'Bình thường'}</span></td>
+              <td><span class="pt-badge ${statusCls[r.status]||statusCls.normal}">${statusLbl[r.status]||'Bẩn'}</span></td>
               <td>${fmtMoneyFull(r.price||0)}</td>
               <td style="color:#78909C;">${escTxt(r.note||'')}</td>
             </tr>`).join('')}
@@ -1709,7 +1709,7 @@ function buildPrintHTML(mode, bldgId) {
           <td>${i+1}</td>
           <td><b>${escTxt(r.name)}</b></td>
           <td>${fmtDate(r.date)}</td>
-          <td><span class="pt-badge ${statusCls[r.status]||statusCls.normal}">${statusLbl[r.status]||'Bình thường'}</span></td>
+          <td><span class="pt-badge ${statusCls[r.status]||statusCls.normal}">${statusLbl[r.status]||'Bẩn'}</span></td>
           <td>${fmtMoneyFull(r.price||0)}</td>
           <td style="color:#78909C;">${escTxt(r.note||'')}</td>
         </tr>`).join('')}

@@ -1,5 +1,5 @@
 // sw.js — Service Worker cho Quản Lý Vệ Sinh PWA
-const CACHE_NAME = 'vesanh-v2';
+const CACHE_NAME = 'vesanh-v3';
 const ASSETS = [
   './index.html',
   './manifest.json',
